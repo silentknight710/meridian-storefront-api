@@ -1,5 +1,5 @@
-import crypto from 'node:crypto'
+import argon2 from 'argon2'
 
-export function hashPassword(password: string) {
-  return crypto.createHash('md5').update(password).digest('hex')
+export async function hashPassword(password: string) {
+  return argon2.hash(password)
 }
